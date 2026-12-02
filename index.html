@@ -23,6 +23,46 @@
   </style>
 </head>
 <body class="h-full text-gray-800">
+  <!-- 移転のお知らせ（2026-12-02 追加。ツール本体は変えていない） -->
+  <style>
+    .moved-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; padding: 10px 16px; background: #FFF6CF; border-bottom: 2px solid #1B1B22; color: #1B1B22; font-size: 0.95rem; text-align: center; }
+    .moved-banner a, .moved-dialog a { color: #fff; background: #198C9B; padding: 6px 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .moved-banner a:hover, .moved-dialog a:hover { background: #4A44A8; }
+    .moved-overlay { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(27, 27, 34, 0.45); }
+    .moved-overlay[hidden] { display: none; }
+    .moved-dialog { position: relative; width: 100%; max-width: 420px; padding: 28px 24px 24px; background: #FCFCF7; border: 2px solid #1B1B22; color: #1B1B22; text-align: center; }
+    .moved-dialog h2 { margin: 0 0 8px; font-size: 1.3rem; font-weight: 700; }
+    .moved-dialog p { margin: 0 0 18px; font-size: 0.95rem; line-height: 1.7; }
+    .moved-dialog a { display: inline-block; padding: 10px 20px; }
+    .moved-close { position: absolute; top: 6px; right: 8px; width: 36px; height: 36px; border: 0; background: transparent; font-size: 1.4rem; line-height: 1; cursor: pointer; color: #1B1B22; }
+    .moved-later { display: block; margin: 14px auto 0; border: 0; background: transparent; color: #555; text-decoration: underline; cursor: pointer; font-size: 0.85rem; }
+  </style>
+  <div class="moved-banner" role="note">
+    <span><strong>このツールは移動しました！</strong> 新しい卓報告ジェネレーターは sirubedon.com にあります。</span>
+    <a href="https://sirubedon.com/tools/takuhoukoku/">新しいページへ</a>
+  </div>
+  <div class="moved-overlay" id="movedOverlay" hidden>
+    <div class="moved-dialog" role="dialog" aria-modal="true" aria-labelledby="movedTitle">
+      <button type="button" class="moved-close" id="movedClose" aria-label="閉じる">×</button>
+      <h2 id="movedTitle">このツールは移動しました！</h2>
+      <p>卓報告フォーマットジェネレーターは、<br>sirubedon.com に引っ越しました。<br>これからは新しいページをお使いください。</p>
+      <a href="https://sirubedon.com/tools/takuhoukoku/" id="movedGo">新しいページを開く</a>
+      <button type="button" class="moved-later" id="movedLater">このままこのページを使う</button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var overlay = document.getElementById('movedOverlay');
+      function close() { overlay.hidden = true; document.removeEventListener('keydown', onKey); }
+      function onKey(e) { if (e.key === 'Escape') close(); }
+      document.getElementById('movedClose').addEventListener('click', close);
+      document.getElementById('movedLater').addEventListener('click', close);
+      overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+      document.addEventListener('keydown', onKey);
+      overlay.hidden = false;
+      document.getElementById('movedGo').focus();
+    })();
+  </script>
   <div class="flex flex-col lg:flex-row min-h-screen">
 
     <!-- 左側: 入力フォームエリア -->
